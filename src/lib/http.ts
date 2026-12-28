@@ -4,12 +4,6 @@ export type HttpOptions = Omit<RequestInit, "body"> & {
   json?: unknown;
 };
 
-/**
- * Sends a request and returns the parsed JSON body.
- *
- * Throws `HttpError` for 4xx and 5xx responses. Network failures and aborted
- * requests keep the original error from `fetch`.
- */
 export async function http<T>(
   url: string,
   { json, headers, ...init }: HttpOptions = {},
@@ -33,7 +27,6 @@ export async function http<T>(
     );
   }
 
-  // Some successful responses, such as 204, have no body.
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
@@ -50,7 +43,7 @@ function getErrorMessage(text: string): string | undefined {
       return body.message;
     }
   } catch {
-    // Not JSON, for example an HTML error page from a proxy.
+    // Not JSON
   }
   return undefined;
 }

@@ -71,6 +71,7 @@ Follow the conventions already in the codebase. Do not go your own way.
 Baseline conventions:
 
 - Code lives in `src/`. Import through the `@/*` alias.
+- Do not write comments by default. Add one only when the reason cannot be seen from the code (security, a workaround, surprising library or backend behavior), and keep it to one line. Do not describe what the code does, and do not add JSDoc to functions or types with clear names.
 - Use Server Components by default. Add `"use client"` only to the smallest component that needs state, effects or events.
 - `cacheComponents` is enabled in `next.config.ts`. Read the docs in `node_modules/next/dist/docs/` before writing code that fetches data, caches, or reads cookies or headers.
 - TanStack Query owns API data. Do not copy it into Zustand, which holds client state only.

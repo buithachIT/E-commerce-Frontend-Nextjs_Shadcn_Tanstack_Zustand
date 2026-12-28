@@ -10,12 +10,6 @@ type BackendResponse<T> = {
   metadata: T;
 };
 
-/**
- * Calls the backend API and returns the `metadata` of its response.
- *
- * Runs only on the server because it sends the API key. `path` is relative to
- * `BACKEND_API_URL` and starts with a slash: `/product/find-all`.
- */
 export async function backend<T>(
   path: `/${string}`,
   { headers, ...options }: HttpOptions = {},

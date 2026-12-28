@@ -17,7 +17,6 @@ function createClient() {
   return client;
 }
 
-// Runs a failing query and returns how many times it was tried.
 async function countAttempts(error: Error) {
   const queryFn = vi.fn().mockRejectedValue(error);
 

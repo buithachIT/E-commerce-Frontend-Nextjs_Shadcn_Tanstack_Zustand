@@ -7,8 +7,7 @@ import type { ReactNode } from "react";
 import { getQueryClient } from "@/lib/get-query-client";
 
 export function QueryProvider({ children }: { children: ReactNode }) {
-  // Do not use useState here: React discards it if the initial render suspends
-  // without a boundary.
+  // Not useState: React discards it if the first render suspends.
   const queryClient = getQueryClient();
 
   return (

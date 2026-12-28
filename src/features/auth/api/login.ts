@@ -16,7 +16,7 @@ import { HttpError } from "@/lib/http-error";
 import { setSession } from "@/lib/session";
 
 export async function login(credentials: Credentials): Promise<LoginResult> {
-  // Anyone can call a Server Action directly, so check the input here too.
+  // Server Actions can be called directly, bypassing the form.
   const { email, password } = credentials ?? {};
   if (
     typeof email !== "string" ||
@@ -48,8 +48,7 @@ function toLoginError(error: unknown): LoginError {
   if (error.message === BACKEND_EMAIL_NOT_VERIFIED_MESSAGE) {
     return LOGIN_ERROR.EMAIL_NOT_VERIFIED;
   }
-  // An unknown email is 400 and a wrong password is 401. Do not tell them apart
-  // in the UI, which would reveal who has an account.
+  // Same error for both, so the UI does not reveal who has an account.
   if (
     error.status === HTTP_STATUS.BAD_REQUEST ||
     error.status === HTTP_STATUS.UNAUTHORIZED
