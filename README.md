@@ -2,7 +2,7 @@
 
 Web interface for an e-commerce system, built on the API from the `ecommerce-backend-api` project.
 
-> This project is in an early stage. Only the header and sign-in are available; the search and cart pages are placeholders.
+> This project is in an early stage. Available: accounts (registration, email verification, password reset), product list and search, cart, and creating and publishing your own products. Checkout, vouchers and orders are not available yet.
 
 ## Tech stack
 
@@ -62,6 +62,7 @@ src/
   hooks/               # Shared hooks
   lib/                 # Shared setup and helpers
   providers/           # App-wide React providers, one file each
+  proxy.ts             # Refreshes an expired session before a request is handled
 public/                # Static files
 docs/feature/          # Docs, plans and UI references, one folder per feature
 .claude/agents/        # Claude Code agents
@@ -86,3 +87,5 @@ Both are read only on the server.
 ## Backend
 
 The backend lives in the sibling folder `../ecommerce-backend-api` and runs at `http://localhost:3055` by default. While it is running, Swagger is available at [http://localhost:3055/api-docs](http://localhost:3055/api-docs).
+
+Set `FRONTEND_URL` in the backend to the address of this app, so that its emails link to `/verify-email` and `/reset-password` here.

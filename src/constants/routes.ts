@@ -11,6 +11,9 @@ export const ROUTES = {
   VERIFY_EMAIL: route("/verify-email"),
   FORGOT_PASSWORD: route("/forgot-password"),
   RESET_PASSWORD: route("/reset-password"),
+  MY_PRODUCTS: route("/my-products"),
+  NEW_PRODUCT: route("/my-products/new"),
 } as const;
 
 export const SEARCH_QUERY_PARAM = "q";
+export const PAGE_QUERY_PARAM = "page";
