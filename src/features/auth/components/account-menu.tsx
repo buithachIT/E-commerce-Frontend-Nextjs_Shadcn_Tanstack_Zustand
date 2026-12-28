@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { LogOut, Package, ReceiptText, Ticket, UserCheck } from "lucide-react";
+import { ClipboardList, LogOut, Package, ReceiptText, Ticket, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -67,6 +67,10 @@ export function AccountMenu({ profile }: AccountMenuProps) {
         <DropdownMenuItem render={<Link href={ROUTES.MY_PRODUCTS} />}>
           <Package />
           My products
+        </DropdownMenuItem>
+        <DropdownMenuItem render={<Link href={ROUTES.SHOP_ORDERS} />}>
+          <ClipboardList />
+          Shop orders
         </DropdownMenuItem>
         <DropdownMenuItem render={<Link href={ROUTES.MY_VOUCHERS} />}>
           <Ticket />

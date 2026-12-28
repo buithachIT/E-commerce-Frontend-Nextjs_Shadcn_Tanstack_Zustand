@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { PageLinks } from "@/components/page-links";
 import { SignInPrompt } from "@/components/sign-in-prompt";
+import { buttonVariants } from "@/components/ui/button";
 import { ordersConfig } from "@/config/orders";
 import { PAGE_QUERY_PARAM, ROUTES } from "@/constants/routes";
 import { getOrders } from "@/features/orders/api/get-orders";
+import { OrderCard } from "@/features/orders/components/order-card";
 import { OrderList } from "@/features/orders/components/order-list";
 import { getSearchParam } from "@/lib/get-search-param";
 import { parsePage } from "@/lib/parse-page";
@@ -34,7 +37,21 @@ async function Orders({
 
   return (
     <>
-      <OrderList orders={orders} />
+      <OrderList
+        orders={orders}
+        renderOrder={(order) => (
+          <OrderCard order={order} title={order.shop_name}>
+            <div className="mt-4 flex justify-end">
+              <Link
+                href={ROUTES.ORDER(order.id)}
+                className={buttonVariants({ variant: "outline" })}
+              >
+                View details
+              </Link>
+            </div>
+          </OrderCard>
+        )}
+      />
       <PageLinks
         pathname={ROUTES.ORDERS}
         page={page}

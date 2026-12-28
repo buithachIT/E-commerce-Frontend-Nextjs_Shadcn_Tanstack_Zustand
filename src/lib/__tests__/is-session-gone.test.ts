@@ -1,7 +1,11 @@
 import { describe, expect, test } from "vitest";
 
 import { HttpError } from "@/lib/http-error";
-import { isSessionGone, nullIfSignedOut } from "@/lib/is-session-gone";
+import {
+  isSessionGone,
+  nullIfSignedOut,
+  signedOutIfGone,
+} from "@/lib/is-session-gone";
 
 describe("isSessionGone", () => {
   test.each([
@@ -30,5 +34,23 @@ describe("nullIfSignedOut", () => {
     const error = new HttpError(500, "boom");
 
     await expect(nullIfSignedOut(Promise.reject(error))).rejects.toBe(error);
+  });
+});
+
+describe("signedOutIfGone", () => {
+  test("keeps a null result apart from being signed out", async () => {
+    await expect(signedOutIfGone(Promise.resolve(null))).resolves.toBeNull();
+  });
+
+  test("returns signed-out when the session is gone", async () => {
+    const request = Promise.reject(new HttpError(401, "Invalid request"));
+
+    await expect(signedOutIfGone(request)).resolves.toBe("signed-out");
+  });
+
+  test("rethrows other errors", async () => {
+    const error = new HttpError(500, "boom");
+
+    await expect(signedOutIfGone(Promise.reject(error))).rejects.toBe(error);
   });
 });

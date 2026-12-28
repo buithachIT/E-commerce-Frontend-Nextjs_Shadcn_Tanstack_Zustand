@@ -18,9 +18,12 @@ export const ROUTES = {
   PRODUCT: (id: string) => route(`/product/${id}`),
   CHECKOUT: route("/checkout"),
   ORDERS: route("/orders"),
+  ORDER: (id: string) => route(`/orders/${id}`),
+  SHOP_ORDERS: route("/shop-orders"),
   MY_VOUCHERS: route("/my-vouchers"),
   NEW_VOUCHER: route("/my-vouchers/new"),
 } as const;
 
 export const SEARCH_QUERY_PARAM = "q";
 export const PAGE_QUERY_PARAM = "page";
+export const STATUS_QUERY_PARAM = "status";

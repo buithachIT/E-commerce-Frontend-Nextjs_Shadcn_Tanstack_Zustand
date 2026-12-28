@@ -5,15 +5,21 @@ import { PAGE_QUERY_PARAM } from "@/constants/routes";
 
 type PageLinksProps = {
   pathname: string;
+  query?: Record<string, string>;
   page: number;
   hasNextPage: boolean;
 };
 
-export function PageLinks({ pathname, page, hasNextPage }: PageLinksProps) {
+export function PageLinks({
+  pathname,
+  query,
+  page,
+  hasNextPage,
+}: PageLinksProps) {
   const className = buttonVariants({ variant: "outline" });
   const getHref = (target: number) => ({
     pathname,
-    query: { [PAGE_QUERY_PARAM]: target },
+    query: { ...query, [PAGE_QUERY_PARAM]: target },
   });
 
   return (

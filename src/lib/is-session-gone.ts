@@ -20,3 +20,13 @@ export async function nullIfSignedOut<T>(request: Promise<T>) {
     throw error;
   }
 }
+
+// For requests where null already means "not found".
+export async function signedOutIfGone<T>(request: Promise<T>) {
+  try {
+    return await request;
+  } catch (error) {
+    if (isSessionGone(error)) return "signed-out" as const;
+    throw error;
+  }
+}

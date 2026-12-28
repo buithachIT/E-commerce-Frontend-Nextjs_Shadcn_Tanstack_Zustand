@@ -6,7 +6,7 @@ import { SignInPrompt } from "@/components/sign-in-prompt";
 import { getCategories } from "@/features/categories/api/get-categories";
 import { getOwnProduct } from "@/features/products/api/get-product";
 import { ProductForm } from "@/features/products/components/product-form";
-import { isSessionGone } from "@/lib/is-session-gone";
+import { signedOutIfGone } from "@/lib/is-session-gone";
 
 type EditProductPageProps = PageProps<"/my-products/[id]/edit">;
 
@@ -28,19 +28,10 @@ export default function EditProductPage({ params }: EditProductPageProps) {
 async function EditProductForm({
   params,
 }: Pick<EditProductPageProps, "params">) {
-  const result = await loadProduct((await params).id);
+  const result = await signedOutIfGone(getOwnProduct((await params).id));
   if (result === "signed-out") {
     return <SignInPrompt message="Sign in to manage your products." />;
   }
   if (!result) notFound();
   return <ProductForm categories={await getCategories()} product={result} />;
-}
-
-async function loadProduct(id: string) {
-  try {
-    return await getOwnProduct(id);
-  } catch (error) {
-    if (isSessionGone(error)) return "signed-out";
-    throw error;
-  }
 }
