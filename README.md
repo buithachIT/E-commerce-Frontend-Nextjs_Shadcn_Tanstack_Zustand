@@ -2,7 +2,7 @@
 
 Web interface for an e-commerce system, built on the API from the `ecommerce-backend-api` project.
 
-> This project is in an early stage. Only the sign-in page is available.
+> This project is in an early stage. Only the header and sign-in are available; the search and cart pages are placeholders.
 
 ## Tech stack
 

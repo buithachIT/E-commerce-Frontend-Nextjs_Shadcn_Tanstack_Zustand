@@ -6,4 +6,9 @@ const route = <T extends string>(path: Route<T>) => path;
 export const ROUTES = {
   HOME: route("/"),
   LOGIN: route("/login"),
+  SEARCH: route("/search"),
+  CART: route("/cart"),
 } as const;
+
+/** Search text in the URL: `/search?q=shoes`. */
+export const SEARCH_QUERY_PARAM = "q";

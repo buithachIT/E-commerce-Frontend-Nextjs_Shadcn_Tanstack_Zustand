@@ -1,13 +1,20 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { setSession } from "@/lib/session";
+import { clearSession, getSession, setSession } from "@/lib/session";
 
 const TWO_DAYS_IN_SECONDS = 172_800;
 const SEVEN_DAYS_IN_SECONDS = 604_800;
 const setCookieMock = vi.fn();
+const deleteCookieMock = vi.fn();
+let requestCookies: Record<string, string> = {};
 
 vi.mock("next/headers", () => ({
-  cookies: async () => ({ set: setCookieMock }),
+  cookies: async () => ({
+    set: setCookieMock,
+    delete: deleteCookieMock,
+    get: (name: string) =>
+      name in requestCookies ? { name, value: requestCookies[name] } : undefined,
+  }),
 }));
 
 const session = {
@@ -19,6 +26,8 @@ const session = {
 afterEach(() => {
   vi.unstubAllEnvs();
   setCookieMock.mockReset();
+  deleteCookieMock.mockReset();
+  requestCookies = {};
 });
 
 describe("setSession", () => {
@@ -57,5 +66,40 @@ describe("setSession", () => {
     expect(setCookieMock.mock.calls.map(([, , options]) => options.secure)).toEqual(
       [secure, secure, secure],
     );
+  });
+});
+
+describe("getSession", () => {
+  test("returns the user id and refresh token without needing an access token", async () => {
+    requestCookies = { user_id: "42", refresh_token: "refresh-1" };
+
+    await expect(getSession()).resolves.toEqual({
+      userId: "42",
+      refreshToken: "refresh-1",
+    });
+  });
+
+  test.each<[string, Record<string, string>]>([
+    ["no cookies exist", {}],
+    ["the user id is missing", { access_token: "a", refresh_token: "r" }],
+    ["the refresh token is missing", { access_token: "a", user_id: "42" }],
+    ["the user id is empty", { user_id: "", refresh_token: "r" }],
+    ["the refresh token is empty", { user_id: "42", refresh_token: "" }],
+  ])("returns null when %s", async (_, stored) => {
+    requestCookies = stored;
+
+    await expect(getSession()).resolves.toBeNull();
+  });
+});
+
+describe("clearSession", () => {
+  test("deletes all three session cookies", async () => {
+    await clearSession();
+
+    expect(deleteCookieMock.mock.calls.map(([name]) => name).sort()).toEqual([
+      "access_token",
+      "refresh_token",
+      "user_id",
+    ]);
   });
 });

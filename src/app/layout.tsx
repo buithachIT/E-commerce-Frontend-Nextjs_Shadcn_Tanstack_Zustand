@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Mulish } from "next/font/google";
+import { Suspense } from "react";
 
+import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/config/site";
+import { AccountNav, SignInLink } from "@/features/auth/components/account-nav";
 import { QueryProvider } from "@/providers/query-provider";
 
 import "./globals.css";
@@ -28,7 +31,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${mulish.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <SiteHeader
+            account={
+              <Suspense fallback={<SignInLink />}>
+                <AccountNav />
+              </Suspense>
+            }
+          />
+          {children}
+        </QueryProvider>
       </body>
     </html>
   );
