@@ -21,4 +21,7 @@ export const env = {
   get BACKEND_API_KEY() {
     return requireEnv("BACKEND_API_KEY");
   },
+  get IS_PRODUCTION() {
+    return process.env.NODE_ENV === "production";
+  },
 };
