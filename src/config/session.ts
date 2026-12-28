@@ -1,7 +1,8 @@
-import { DAY } from "@/constants/time";
+import { DAY, SECOND } from "@/constants/time";
 
-/** Cookie lifetimes. They match the token lifetimes set by the backend. */
+// Must match the token lifetimes set by the backend.
 export const sessionConfig = {
   accessTokenMaxAge: 2 * DAY,
   refreshTokenMaxAge: 7 * DAY,
+  refreshReuseTime: 30 * SECOND,
 } as const;

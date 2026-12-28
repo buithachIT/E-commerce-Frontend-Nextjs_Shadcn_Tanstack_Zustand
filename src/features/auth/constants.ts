@@ -11,9 +11,15 @@ export const LOGIN_ERROR_MESSAGES = {
   [LOGIN_ERROR.UNKNOWN]: "Something went wrong. Please try again.",
 } as const;
 
-/**
- * The backend returns 400 for both an unknown and an unverified account, so
- * the message is the only way to tell them apart.
- */
+// The backend has no error code for this case, only the message.
 export const BACKEND_EMAIL_NOT_VERIFIED_MESSAGE =
   "Please verify your email before logging in!";
+export const BACKEND_EMAIL_TAKEN_MESSAGE = "Shop already registered!";
+export const EMAIL_TAKEN_MESSAGE = "This email is already registered.";
+
+// These match the backend validation.
+export const PASSWORD_MIN_LENGTH = 6;
+export const USER_NAME_MIN_LENGTH = 3;
+export const USER_NAME_MAX_LENGTH = 50;
+
+export const TOKEN_QUERY_PARAM = "token";

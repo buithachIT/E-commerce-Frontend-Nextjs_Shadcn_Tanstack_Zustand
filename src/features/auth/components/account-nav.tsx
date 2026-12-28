@@ -3,13 +3,12 @@ import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
+import { getCurrentAccount } from "@/features/auth/api/get-current-account";
 import { AccountMenu } from "@/features/auth/components/account-menu";
-import { getSession } from "@/lib/session";
 
-/** Account menu when signed in, otherwise a link to the sign-in page. */
 export async function AccountNav() {
-  const session = await getSession();
-  return session ? <AccountMenu /> : <SignInLink />;
+  const account = await getCurrentAccount();
+  return account ? <AccountMenu profile={account.profile} /> : <SignInLink />;
 }
 
 export function SignInLink() {
@@ -19,7 +18,7 @@ export function SignInLink() {
       aria-label="Sign in"
       className={buttonVariants({ variant: "ghost", size: "icon-lg" })}
     >
-      <User className="size-5" />
+      <User className="size-6" />
     </Link>
   );
 }

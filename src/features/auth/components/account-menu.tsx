@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LogOut, UserCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -13,15 +14,19 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/constants/routes";
 import { logout } from "@/features/auth/api/logout";
+import type { Profile } from "@/features/auth/types";
 
-export function AccountMenu() {
+type AccountMenuProps = {
+  profile: Profile | null;
+};
+
+export function AccountMenu({ profile }: AccountMenuProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
 
   const logoutMutation = useMutation({
     mutationFn: () => logout(),
     onSuccess: () => {
-      // The next user of this browser must not see cached data.
       queryClient.clear();
       router.replace(ROUTES.HOME);
     },
@@ -33,13 +38,25 @@ export function AccountMenu() {
         render={
           <Button
             variant="ghost"
-            size="icon-lg"
-            aria-label="Account"
+            size={profile ? "lg" : "icon-lg"}
+            aria-label={profile ? `Account: ${profile.userName}` : "Account"}
             disabled={logoutMutation.isPending}
           />
         }
       >
-        <UserCheck className="size-5" />
+        {profile ? (
+          <>
+            <Avatar size="sm">
+              {profile.avatarUrl && <AvatarImage src={profile.avatarUrl} alt="" />}
+              <AvatarFallback>{getInitial(profile.userName)}</AvatarFallback>
+            </Avatar>
+            <span className="max-w-20 truncate md:max-w-40">
+              {profile.userName}
+            </span>
+          </>
+        ) : (
+          <UserCheck className="size-6" />
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => logoutMutation.mutate()}>
@@ -49,4 +66,9 @@ export function AccountMenu() {
       </DropdownMenuContent>
     </DropdownMenu>
   );
+}
+
+function getInitial(userName: string) {
+  const [initial = ""] = userName;
+  return initial.toUpperCase();
 }

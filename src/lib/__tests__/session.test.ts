@@ -70,11 +70,26 @@ describe("setSession", () => {
 });
 
 describe("getSession", () => {
-  test("returns the user id and refresh token without needing an access token", async () => {
+  test("returns the user id and both tokens", async () => {
+    requestCookies = {
+      user_id: "42",
+      access_token: "access-1",
+      refresh_token: "refresh-1",
+    };
+
+    await expect(getSession()).resolves.toStrictEqual({
+      userId: "42",
+      accessToken: "access-1",
+      refreshToken: "refresh-1",
+    });
+  });
+
+  test("stays signed in with an undefined access token once it has expired", async () => {
     requestCookies = { user_id: "42", refresh_token: "refresh-1" };
 
-    await expect(getSession()).resolves.toEqual({
+    await expect(getSession()).resolves.toStrictEqual({
       userId: "42",
+      accessToken: undefined,
       refreshToken: "refresh-1",
     });
   });

@@ -5,7 +5,6 @@ export type Credentials = {
   password: string;
 };
 
-/** `metadata` of `POST /shop/signin`. */
 export type SignInResponse = {
   account: {
     id: number;
@@ -19,8 +18,31 @@ export type SignInResponse = {
   };
 };
 
+export type ProfileResponse = {
+  user_name: string;
+  avatar_url: string | null;
+};
+
+export type Profile = {
+  userName: string;
+  avatarUrl: string | null;
+};
+
+export type CurrentAccount = {
+  profile: Profile | null;
+};
+
 export type LoginError = (typeof LOGIN_ERROR)[keyof typeof LOGIN_ERROR];
 
 export type LoginResult =
   | { success: true }
   | { success: false; error: LoginError };
+
+export type Registration = Credentials & {
+  userName: string;
+};
+
+export type UserNameAvailability = {
+  user_name: string;
+  available: boolean;
+};

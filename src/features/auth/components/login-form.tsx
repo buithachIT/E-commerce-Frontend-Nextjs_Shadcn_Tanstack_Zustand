@@ -1,6 +1,7 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
@@ -21,6 +22,7 @@ const INPUT_CLASS = "h-10 rounded-none px-3 read-only:bg-muted";
 
 export function LoginForm() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isPasswordStep, setIsPasswordStep] = useState(false);
@@ -28,7 +30,9 @@ export function LoginForm() {
   const loginMutation = useMutation({
     mutationFn: login,
     onSuccess: (result) => {
-      if (result.success) router.replace(ROUTES.HOME);
+      if (!result.success) return;
+      queryClient.clear();
+      router.replace(ROUTES.HOME);
     },
   });
 
@@ -113,6 +117,14 @@ export function LoginForm() {
             {error && (
               <FieldError id="login-error">
                 {LOGIN_ERROR_MESSAGES[error]}
+                {error === LOGIN_ERROR.EMAIL_NOT_VERIFIED && (
+                  <>
+                    {" "}
+                    <Link href={ROUTES.VERIFY_EMAIL} className="underline">
+                      Send a new link
+                    </Link>
+                  </>
+                )}
               </FieldError>
             )}
           </Field>
