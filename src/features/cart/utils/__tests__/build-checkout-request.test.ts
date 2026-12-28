@@ -5,6 +5,7 @@ import { buildCheckoutRequest } from "@/features/cart/utils/build-checkout-reque
 const item = {
   cart_id: 1,
   product_shop: 7,
+  shop_name: "Shop A",
   product_id: "p1",
   quantity: 2,
   product_name: "Shirt",

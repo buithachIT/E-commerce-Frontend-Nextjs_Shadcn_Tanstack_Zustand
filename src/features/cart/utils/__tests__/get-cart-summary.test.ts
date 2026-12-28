@@ -5,6 +5,7 @@ import { getCartSummary } from "@/features/cart/utils/get-cart-summary";
 const item = {
   cart_id: 1,
   product_shop: 7,
+  shop_name: "Shop A",
   product_id: "p1",
   quantity: 1,
   product_name: "Shirt",

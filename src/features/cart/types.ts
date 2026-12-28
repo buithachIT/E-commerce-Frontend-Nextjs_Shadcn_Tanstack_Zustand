@@ -2,6 +2,7 @@ export type CartItem = {
   cart_id: number;
   product_id: string;
   product_shop: number;
+  shop_name: string;
   quantity: number;
   product_name: string;
   product_price: string;

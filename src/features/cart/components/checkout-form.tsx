@@ -61,7 +61,6 @@ export function CheckoutForm({ items }: { items: CartItem[] }) {
 
   const isOrdered = order.data?.success === true;
   const isBusy = review.isPending || order.isPending || isOrdered;
-  const shops = groupByShop(items);
 
   function getVoucherError(shopId: number) {
     if (review.variables?.shopId !== shopId) return undefined;
@@ -84,11 +83,9 @@ export function CheckoutForm({ items }: { items: CartItem[] }) {
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <div className="space-y-6">
-        {shops.map(({ shopId, items: shopItems }, index) => (
+        {groupByShop(items).map(({ shopId, shopName, items: shopItems }) => (
           <section key={shopId} className="space-y-3 border p-4">
-            <h2 className="font-bold">
-              Package {index + 1} of {shops.length}
-            </h2>
+            <h2 className="font-bold">{shopName}</h2>
             <ul className="space-y-2 text-sm">
               {shopItems.map((item) => (
                 <li key={item.product_id} className="flex justify-between gap-4">

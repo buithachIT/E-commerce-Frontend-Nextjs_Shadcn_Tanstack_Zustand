@@ -6,7 +6,11 @@ import type {
 
 export function groupByShop(items: CartItem[]) {
   return [...Map.groupBy(items, (item) => item.product_shop)].map(
-    ([shopId, shopItems]) => ({ shopId, items: shopItems }),
+    ([shopId, shopItems]) => ({
+      shopId,
+      shopName: shopItems[0].shop_name,
+      items: shopItems,
+    }),
   );
 }
 
