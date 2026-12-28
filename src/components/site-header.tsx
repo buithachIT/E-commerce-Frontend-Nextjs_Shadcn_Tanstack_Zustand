@@ -3,23 +3,19 @@ import Form from "next/form";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { NavLink } from "@/components/nav-link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { siteConfig } from "@/config/site";
 import { ROUTES, SEARCH_QUERY_PARAM } from "@/constants/routes";
 
-const NAV_LINKS = [
-  { href: ROUTES.HOME, label: "New in" },
-  { href: ROUTES.MY_PRODUCTS, label: "My products" },
-  { href: ROUTES.NEW_PRODUCT, label: "Sell a product" },
-] as const;
-
 type SiteHeaderProps = {
   account: ReactNode;
   cart: ReactNode;
+  categories: ReactNode;
 };
 
-export function SiteHeader({ account, cart }: SiteHeaderProps) {
+export function SiteHeader({ account, cart, categories }: SiteHeaderProps) {
   return (
     <header className="dark bg-background text-foreground">
       <div className="mx-auto w-full max-w-7xl px-4 pt-3 pb-2">
@@ -61,16 +57,8 @@ export function SiteHeader({ account, cart }: SiteHeaderProps) {
 
         <nav aria-label="Main" className="mt-2 overflow-x-auto">
           <ul className="flex gap-6 whitespace-nowrap">
-            {NAV_LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className="block py-1.5 text-sm font-medium hover:underline"
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
+            <NavLink href={ROUTES.HOME}>New in</NavLink>
+            {categories}
           </ul>
         </nav>
       </div>

@@ -34,13 +34,6 @@ async function OwnProducts() {
   if (!products) {
     return <SignInPrompt message="Sign in to manage your products." />;
   }
-  if (products.length === 0) {
-    return (
-      <p className="py-12 text-center text-muted-foreground">
-        You have no products yet.
-      </p>
-    );
-  }
 
   return (
     <ProductGrid

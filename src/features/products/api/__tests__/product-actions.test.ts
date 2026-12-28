@@ -22,6 +22,7 @@ const product: NewProduct = {
   price: 10,
   quantity: 2,
   type: "Clothing",
+  categoryId: 4,
   attributes: { brand: "Acme", size: "M", material: "Cotton" },
 };
 
@@ -55,8 +56,20 @@ describe("createProduct", () => {
       product_price: 10,
       product_quantity: 2,
       product_type: "Clothing",
+      product_category_id: 4,
       product_attributes: product.attributes,
     });
+  });
+
+  test("sends a null category when none is chosen", async () => {
+    respond({ metadata: {} });
+
+    await createProduct({ ...product, categoryId: null });
+
+    expect(JSON.parse(fetchMock.mock.calls[0][1]!.body as string)).toHaveProperty(
+      "product_category_id",
+      null,
+    );
   });
 
   test("sends nothing for an invalid product", async () => {

@@ -14,6 +14,11 @@ export type OwnProduct = Product & {
 
 export type ProductType = keyof typeof PRODUCT_TYPES;
 
+export type CategoryOption = {
+  id: number;
+  category_name: string;
+};
+
 export type NewProduct = {
   name: string;
   thumb: string;
@@ -21,5 +26,6 @@ export type NewProduct = {
   price: number;
   quantity: number;
   type: ProductType;
+  categoryId: number | null;
   attributes: Record<string, string>;
 };

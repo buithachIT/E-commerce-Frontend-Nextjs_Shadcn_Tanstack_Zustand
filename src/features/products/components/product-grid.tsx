@@ -13,6 +13,14 @@ export function ProductGrid<T extends Product>({
   products,
   renderAction,
 }: ProductGridProps<T>) {
+  if (products.length === 0) {
+    return (
+      <p className="py-12 text-center text-muted-foreground">
+        No products to show.
+      </p>
+    );
+  }
+
   return (
     <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
       {products.map((product) => (

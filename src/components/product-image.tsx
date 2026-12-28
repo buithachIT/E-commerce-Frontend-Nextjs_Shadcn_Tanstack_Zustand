@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { isHttpUrl } from "@/lib/is-http-url";
 
 type ProductImageProps = {
-  src: string;
+  src: string | null;
   alt: string;
   className?: string;
 };
@@ -18,7 +18,7 @@ export function ProductImage({ src, alt, className }: ProductImageProps) {
         className,
       )}
     >
-      {isHttpUrl(src) ? (
+      {src && isHttpUrl(src) ? (
         // Sellers can link to any host, which the image optimizer would reject.
         <Image src={src} alt={alt} fill unoptimized className="object-cover" />
       ) : (

@@ -7,6 +7,7 @@ export const ROUTES = {
   LOGIN: route("/login"),
   SEARCH: route("/search"),
   CART: route("/cart"),
+  CATEGORY: (slug: string) => route(`/category/${slug}`),
   REGISTER: route("/register"),
   VERIFY_EMAIL: route("/verify-email"),
   FORGOT_PASSWORD: route("/forgot-password"),

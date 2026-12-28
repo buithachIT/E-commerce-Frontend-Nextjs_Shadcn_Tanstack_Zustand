@@ -33,9 +33,6 @@ async function SearchResults({
       <h1 className="mb-6 text-xl font-bold break-words">
         Results for “{text}”
       </h1>
-      {products.length === 0 && (
-        <p className="text-muted-foreground">No products match your search.</p>
-      )}
       <ProductGrid
         products={products}
         renderAction={({ id }) => <AddToCartButton productId={id} />}

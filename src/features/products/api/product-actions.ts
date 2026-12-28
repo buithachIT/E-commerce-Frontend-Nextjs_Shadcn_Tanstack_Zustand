@@ -21,6 +21,7 @@ export async function createProduct(product: NewProduct): Promise<ActionResult> 
         product_price: product.price,
         product_quantity: product.quantity,
         product_type: product.type,
+        product_category_id: product.categoryId,
         product_attributes: product.attributes,
       },
     }),

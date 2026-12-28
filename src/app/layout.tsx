@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/site";
 import { AccountNav, SignInLink } from "@/features/auth/components/account-nav";
 import { CartLink } from "@/features/cart/components/cart-link";
 import { CartNav } from "@/features/cart/components/cart-nav";
+import { CategoryNav } from "@/features/categories/components/category-nav";
 import { QueryProvider } from "@/providers/query-provider";
 
 import "./globals.css";
@@ -43,6 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             cart={
               <Suspense fallback={<CartLink isSignedIn={false} />}>
                 <CartNav />
+              </Suspense>
+            }
+            categories={
+              <Suspense>
+                <CategoryNav />
               </Suspense>
             }
           />

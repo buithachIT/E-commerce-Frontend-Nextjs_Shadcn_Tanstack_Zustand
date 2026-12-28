@@ -10,6 +10,7 @@ const product: NewProduct = {
   price: 10,
   quantity: 0,
   type: "Clothing",
+  categoryId: 4,
   attributes: { brand: "Acme", size: "M", material: "Cotton" },
 };
 

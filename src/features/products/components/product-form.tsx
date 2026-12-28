@@ -26,10 +26,10 @@ import {
   QUANTITY_MAX,
   TEXT_MAX_LENGTH,
 } from "@/features/products/constants";
-import type { ProductType } from "@/features/products/types";
+import type { CategoryOption, ProductType } from "@/features/products/types";
 import { GENERIC_ERROR_MESSAGE } from "@/lib/action-result";
 
-export function ProductForm() {
+export function ProductForm({ categories }: { categories: CategoryOption[] }) {
   const router = useRouter();
   const [type, setType] = useState<ProductType>("Clothing");
   const attributes = Object.entries(PRODUCT_TYPES[type].attributes);
@@ -52,6 +52,7 @@ export function ProductForm() {
       price: Number(getText("price")),
       quantity: Number(getText("quantity")),
       type,
+      categoryId: Number(getText("category")) || null,
       attributes: Object.fromEntries(
         attributes.map(([name]) => [name, getText(name)]),
       ),
@@ -95,6 +96,17 @@ export function ProductForm() {
             required
           />
         </div>
+        <Field>
+          <FieldLabel htmlFor="category">Category</FieldLabel>
+          <NativeSelect id="category" name="category" className="w-full">
+            <NativeSelectOption value="">No category</NativeSelectOption>
+            {categories.map(({ id, category_name }) => (
+              <NativeSelectOption key={id} value={id}>
+                {category_name}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+        </Field>
         <Field>
           <FieldLabel htmlFor="type">Type</FieldLabel>
           <NativeSelect

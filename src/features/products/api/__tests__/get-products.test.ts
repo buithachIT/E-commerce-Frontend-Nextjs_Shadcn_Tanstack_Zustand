@@ -20,10 +20,18 @@ afterEach(() => {
 
 describe("product requests", () => {
   test("asks for one page of products", async () => {
-    await getProducts(2);
+    await getProducts({ page: 2 });
 
     expect(fetchMock.mock.calls[0][0]).toBe(
       `${BASE_URL}/product/find-all?page=2&limit=20`,
+    );
+  });
+
+  test("adds the category as one encoded query value", async () => {
+    await getProducts({ page: 1, category: "bags&limit=999" });
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      `${BASE_URL}/product/find-all?page=1&limit=20&category=bags%26limit%3D999`,
     );
   });
 

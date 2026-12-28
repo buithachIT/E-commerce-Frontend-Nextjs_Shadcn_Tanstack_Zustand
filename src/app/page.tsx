@@ -1,12 +1,13 @@
-import Link from "next/link";
 import { Suspense } from "react";
 
-import { buttonVariants } from "@/components/ui/button";
+import { PageLinks } from "@/components/page-links";
 import { productsConfig } from "@/config/products";
 import { siteConfig } from "@/config/site";
 import { PAGE_QUERY_PARAM, ROUTES } from "@/constants/routes";
 import { SignInBar } from "@/features/auth/components/sign-in-bar";
 import { AddToCartButton } from "@/features/cart/components/add-to-cart-button";
+import { getCategories } from "@/features/categories/api/get-categories";
+import { CategoryList } from "@/features/categories/components/category-list";
 import { getProducts } from "@/features/products/api/get-products";
 import { NewArrivalsBanner } from "@/features/products/components/new-arrivals-banner";
 import { ProductGrid } from "@/features/products/components/product-grid";
@@ -19,7 +20,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
       <div className="mx-auto w-full max-w-7xl px-4 py-4">
         <h1 className="sr-only">{siteConfig.name}</h1>
         <Suspense>
-          <ProductList searchParams={searchParams} />
+          <HomeContent searchParams={searchParams} />
         </Suspense>
         <Suspense>
           <SignInBar />
@@ -29,52 +30,37 @@ export default function Home({ searchParams }: PageProps<"/">) {
   );
 }
 
-async function ProductList({
+async function HomeContent({
   searchParams,
 }: Pick<PageProps<"/">, "searchParams">) {
   const page = parsePage(getSearchParam(await searchParams, PAGE_QUERY_PARAM));
-  const products = await getProducts(page);
-  const hasNextPage = products.length === productsConfig.pageSize;
-  const getHref = (target: number) => ({
-    pathname: ROUTES.HOME,
-    query: { [PAGE_QUERY_PARAM]: target },
-  });
+  const [products, categories] = await Promise.all([
+    getProducts({ page }),
+    getCategories(),
+  ]);
 
   return (
     <>
-      {page === 1 && products.length >= productsConfig.bannerSize && (
-        <NewArrivalsBanner
-          products={products.slice(0, productsConfig.bannerSize)}
-        />
+      {page === 1 && (
+        <div className="space-y-8">
+          {products.length >= productsConfig.bannerSize && (
+            <NewArrivalsBanner
+              products={products.slice(0, productsConfig.bannerSize)}
+            />
+          )}
+          <CategoryList categories={categories} />
+        </div>
       )}
       <h2 className="my-6 text-xl font-bold">All products</h2>
-      {products.length === 0 && (
-        <p className="py-12 text-center text-muted-foreground">
-          No products to show.
-        </p>
-      )}
       <ProductGrid
         products={products}
         renderAction={({ id }) => <AddToCartButton productId={id} />}
       />
-      <nav aria-label="Pages" className="mt-8 flex justify-center gap-4">
-        {page > 1 && (
-          <Link
-            href={getHref(page - 1)}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Previous
-          </Link>
-        )}
-        {hasNextPage && (
-          <Link
-            href={getHref(page + 1)}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Next
-          </Link>
-        )}
-      </nav>
+      <PageLinks
+        pathname={ROUTES.HOME}
+        page={page}
+        hasNextPage={products.length === productsConfig.pageSize}
+      />
     </>
   );
 }
