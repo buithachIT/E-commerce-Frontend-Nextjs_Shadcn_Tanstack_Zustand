@@ -22,7 +22,7 @@ Frontend for `../ecommerce-backend-api` (Express 5 + PostgreSQL).
 ## Working style
 
 - Work in small steps and stay within the requested scope. Do not install extra packages or start the next step early.
-- Do not change code in `../ecommerce-backend-api` unless asked. If you find a backend bug, report it.
+- Do not change code in `../ecommerce-backend-api` unless asked. Review it and suggest improvements instead (see Backend review).
 - After changing code, run `pnpm lint`, `pnpm test` and `pnpm build`.
 - After writing or changing code that contains logic, call the `test-writer` agent. It decides whether tests are needed. Skip it for changes that only touch styling, copy or configuration.
 
@@ -132,6 +132,19 @@ The backend source is the source of truth. Its Swagger and README do not always 
 - Success: `{ message, statusCode, metadata }`. Error: `{ status, code, message }`, except API key errors, which return only `{ message }`.
 - A deleted session returns 404 `Not found keyStore`, not 401. A wrong password at sign-in also returns 401; do not refresh in that case.
 - `DECIMAL` money columns are returned as strings. Convert them to numbers before calculating.
+
+### Backend review
+
+When working on or reading frontend code that uses the backend, also read the matching backend route, controller, service and repository. Check:
+
+- Logic: wrong results, missing validation, unhandled cases, race conditions.
+- Security: ownership checks, data exposure, tokens and secrets.
+- API contract: missing fields or endpoints, unclear errors or status codes, differences from Swagger.
+- Performance: unnecessary queries, missing pagination.
+
+Report what you find to the user, most important first. For each item, give the file and line, the effect on the frontend, and a suggested fix. Separate real bugs from optional improvements, and say which ones block the current feature. Stay within the code related to the current feature, and do not repeat items already reported unless they block the work.
+
+Do not hide a backend bug with a frontend workaround unless the user agrees.
 
 ## Git
 
