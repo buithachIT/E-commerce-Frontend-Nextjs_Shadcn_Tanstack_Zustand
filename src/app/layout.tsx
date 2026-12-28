@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Mulish } from "next/font/google";
 import { Suspense } from "react";
 
+import { RouteProgress } from "@/components/route-progress";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/config/site";
 import { AccountNav, SignInLink } from "@/features/auth/components/account-nav";
@@ -34,6 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${mulish.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <Suspense>
+          <RouteProgress />
+        </Suspense>
         <QueryProvider>
           <SiteHeader
             account={

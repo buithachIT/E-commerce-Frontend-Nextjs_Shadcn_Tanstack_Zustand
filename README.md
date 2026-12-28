@@ -15,6 +15,7 @@ Web interface for an e-commerce system, built on the API from the `ecommerce-bac
 | UI effects | Magic UI | Planned |
 | API calls | TanStack Query 5 | Installed |
 | Client state | Zustand | Planned |
+| Page progress bar | NProgress | Installed |
 | Unit tests | Vitest 5 | Installed |
 
 ## Getting started
@@ -62,6 +63,7 @@ src/
   hooks/               # Shared hooks
   lib/                 # Shared setup and helpers
   providers/           # App-wide React providers, one file each
+  instrumentation-client.ts  # Starts the progress bar when the page changes
   proxy.ts             # Refreshes an expired session before a request is handled
 public/                # Static files
 docs/feature/          # Docs, plans and UI references, one folder per feature

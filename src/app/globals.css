@@ -140,3 +140,12 @@
     @apply font-sans;
   }
 }
+
+#nprogress .bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 3px;
+  background: var(--promo);
+  pointer-events: none;
+}
