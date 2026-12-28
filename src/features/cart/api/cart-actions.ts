@@ -12,6 +12,24 @@ export async function addToCart(productId: string): Promise<ActionResult> {
   );
 }
 
+export async function decreaseCartItem(
+  productId: string,
+  quantity: number,
+): Promise<ActionResult> {
+  return toActionResult(
+    authBackend("/cart/update", {
+      method: "POST",
+      json: {
+        product: {
+          product_id: productId,
+          quantity: quantity - 1,
+          old_quantity: quantity,
+        },
+      },
+    }),
+  );
+}
+
 export async function removeCartItem(productId: string): Promise<ActionResult> {
   return toActionResult(
     authBackend(`/cart/item/${encodeURIComponent(productId)}`, {

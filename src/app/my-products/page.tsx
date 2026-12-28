@@ -38,6 +38,7 @@ async function OwnProducts() {
   return (
     <ProductGrid
       products={products}
+      getHref={({ id }) => ROUTES.EDIT_PRODUCT(id)}
       renderAction={({ id, is_published, product_quantity }) => (
         <div className="space-y-2">
           <p className="text-sm text-muted-foreground">

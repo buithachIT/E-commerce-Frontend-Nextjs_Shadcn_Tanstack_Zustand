@@ -10,16 +10,27 @@ const USER_ERROR_STATUSES: readonly number[] = [
   HTTP_STATUS.CONFLICT,
 ];
 
-export type ActionResult =
-  | { success: true }
-  | { success: false; message: string; isSignedOut?: boolean };
+type ActionFailure = {
+  success: false;
+  message: string;
+  isSignedOut?: boolean;
+};
+
+export type ActionResult = { success: true } | ActionFailure;
+export type DataResult<T> = { success: true; data: T } | ActionFailure;
 
 export async function toActionResult(
   request: Promise<unknown>,
 ): Promise<ActionResult> {
+  const result = await toDataResult(request);
+  return result.success ? { success: true } : result;
+}
+
+export async function toDataResult<T>(
+  request: Promise<T>,
+): Promise<DataResult<T>> {
   try {
-    await request;
-    return { success: true };
+    return { success: true, data: await request };
   } catch (error) {
     if (isSessionGone(error)) {
       return {

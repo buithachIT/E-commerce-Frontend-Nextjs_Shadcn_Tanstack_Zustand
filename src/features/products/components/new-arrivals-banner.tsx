@@ -1,6 +1,8 @@
 import { TrendingUp } from "lucide-react";
+import Link from "next/link";
 
 import { ProductImage } from "@/components/product-image";
+import { ROUTES } from "@/constants/routes";
 import type { Product } from "@/features/products/types";
 import { formatPrice } from "@/lib/format-price";
 
@@ -25,12 +27,14 @@ export function NewArrivalsBanner({ products }: { products: Product[] }) {
             key={product.id}
             className="relative rounded-sm bg-background/60 p-1.5"
           >
-            <ProductImage
-              src={product.product_thumb}
-              alt={product.product_name}
-              className="aspect-3/4"
-            />
-            <p className="absolute inset-x-0 bottom-4 mx-auto w-fit rounded-full bg-background/85 px-3 py-0.5 font-extrabold">
+            <Link href={ROUTES.PRODUCT(product.id)}>
+              <ProductImage
+                src={product.product_thumb}
+                alt={product.product_name}
+                className="aspect-3/4"
+              />
+            </Link>
+            <p className="pointer-events-none absolute inset-x-0 bottom-4 mx-auto w-fit rounded-full bg-background/85 px-3 py-0.5 font-extrabold">
               {formatPrice(Number(product.product_price))}
             </p>
           </li>

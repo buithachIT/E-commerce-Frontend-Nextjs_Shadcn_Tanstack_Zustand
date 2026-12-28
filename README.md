@@ -2,7 +2,7 @@
 
 Web interface for an e-commerce system, built on the API from the `ecommerce-backend-api` project.
 
-> This project is in an early stage. Available: accounts (registration, email verification, password reset), product list, categories and search, cart, and creating and publishing your own products. Checkout, vouchers and orders are not available yet.
+> This project is in an early stage. Available: accounts (registration, email verification, password reset), product list, details, categories and search, cart, checkout with cash on delivery, order history, and managing your own products and vouchers. Online payment and order management for sellers are not available yet.
 
 ## Tech stack
 

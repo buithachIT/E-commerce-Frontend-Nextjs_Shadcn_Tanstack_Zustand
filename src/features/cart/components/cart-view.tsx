@@ -1,9 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
+import { ROUTES } from "@/constants/routes";
 import { clearCart } from "@/features/cart/api/cart-actions";
 import { cartQuery } from "@/features/cart/api/cart-query";
 import { CartItemRow } from "@/features/cart/components/cart-item-row";
@@ -40,6 +42,14 @@ export function CartView({ initialItems }: { initialItems: CartItem[] }) {
           Total: {formatPrice(getCartSummary(items).total)}
         </p>
       </div>
+      <Link
+        href={ROUTES.CHECKOUT}
+        className={buttonVariants({
+          className: "mt-4 h-11 w-full rounded-none font-bold uppercase",
+        })}
+      >
+        Checkout
+      </Link>
       {clear.errorMessage && <FieldError>{clear.errorMessage}</FieldError>}
     </>
   );

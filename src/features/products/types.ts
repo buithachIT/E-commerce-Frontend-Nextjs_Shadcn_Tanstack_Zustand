@@ -12,6 +12,16 @@ export type OwnProduct = Product & {
   is_published: boolean;
 };
 
+export type ProductDetail = OwnProduct & {
+  product_description: string | null;
+  product_type: ProductType;
+  product_category_id: number | null;
+  category_name: string | null;
+  category_slug: string | null;
+  shop_name: string;
+  product_attributes: Record<string, string> | null;
+};
+
 export type ProductType = keyof typeof PRODUCT_TYPES;
 
 export type CategoryOption = {

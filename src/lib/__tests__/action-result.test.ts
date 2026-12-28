@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { GENERIC_ERROR_MESSAGE, toActionResult } from "@/lib/action-result";
+import {
+  GENERIC_ERROR_MESSAGE,
+  toActionResult,
+  toDataResult,
+} from "@/lib/action-result";
 import { HttpError } from "@/lib/http-error";
 
 const consoleError = vi.spyOn(console, "error");
@@ -14,8 +18,10 @@ afterEach(() => {
 });
 
 describe("toActionResult", () => {
-  test("reports success", async () => {
-    await expect(toActionResult(Promise.resolve({}))).resolves.toEqual({
+  test("reports success without the response data", async () => {
+    const request = Promise.resolve({ token: "secret" });
+
+    await expect(toActionResult(request)).resolves.toStrictEqual({
       success: true,
     });
   });
@@ -49,6 +55,15 @@ describe("toActionResult", () => {
       success: false,
       message: "Please sign in to continue.",
       isSignedOut: true,
+    });
+  });
+});
+
+describe("toDataResult", () => {
+  test("returns the data", async () => {
+    await expect(toDataResult(Promise.resolve({ total: 5 }))).resolves.toEqual({
+      success: true,
+      data: { total: 5 },
     });
   });
 });

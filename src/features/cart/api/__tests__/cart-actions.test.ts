@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
   addToCart,
   clearCart,
+  decreaseCartItem,
   removeCartItem,
 } from "@/features/cart/api/cart-actions";
 
@@ -35,6 +36,17 @@ describe("cart actions", () => {
     expect(init!.method).toBe("POST");
     expect(JSON.parse(init!.body as string)).toEqual({
       product: { product_id: "p1", quantity: 1 },
+    });
+  });
+
+  test("lowers the quantity by one and sends the old quantity", async () => {
+    await decreaseCartItem("p1", 3);
+
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(`${BASE_URL}/cart/update`);
+    expect(init!.method).toBe("POST");
+    expect(JSON.parse(init!.body as string)).toEqual({
+      product: { product_id: "p1", quantity: 2, old_quantity: 3 },
     });
   });
 

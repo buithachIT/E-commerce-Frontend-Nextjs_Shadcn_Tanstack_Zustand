@@ -14,6 +14,12 @@ export const ROUTES = {
   RESET_PASSWORD: route("/reset-password"),
   MY_PRODUCTS: route("/my-products"),
   NEW_PRODUCT: route("/my-products/new"),
+  EDIT_PRODUCT: (id: string) => route(`/my-products/${id}/edit`),
+  PRODUCT: (id: string) => route(`/product/${id}`),
+  CHECKOUT: route("/checkout"),
+  ORDERS: route("/orders"),
+  MY_VOUCHERS: route("/my-vouchers"),
+  NEW_VOUCHER: route("/my-vouchers/new"),
 } as const;
 
 export const SEARCH_QUERY_PARAM = "q";

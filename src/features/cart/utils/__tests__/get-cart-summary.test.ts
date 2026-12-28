@@ -3,6 +3,8 @@ import { describe, expect, test } from "vitest";
 import { getCartSummary } from "@/features/cart/utils/get-cart-summary";
 
 const item = {
+  cart_id: 1,
+  product_shop: 7,
   product_id: "p1",
   quantity: 1,
   product_name: "Shirt",

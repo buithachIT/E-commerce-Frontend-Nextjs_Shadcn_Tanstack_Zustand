@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
   createProduct,
   setProductPublished,
+  updateProduct,
 } from "@/features/products/api/product-actions";
 import type { NewProduct } from "@/features/products/types";
 
@@ -77,6 +78,31 @@ describe("createProduct", () => {
       success: false,
       message: "Price is not valid.",
     });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("updateProduct", () => {
+  test("patches the product", async () => {
+    respond({ metadata: {} });
+
+    await expect(updateProduct("a/b", product)).resolves.toEqual({
+      success: true,
+    });
+
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(`${BASE_URL}/product/a%2Fb`);
+    expect(init!.method).toBe("PATCH");
+    expect(JSON.parse(init!.body as string)).toMatchObject({
+      product_name: "Shirt",
+      product_price: 10,
+    });
+  });
+
+  test("sends nothing for an invalid product", async () => {
+    await expect(
+      updateProduct("p1", { ...product, name: " " }),
+    ).resolves.toEqual({ success: false, message: "Name is required." });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
