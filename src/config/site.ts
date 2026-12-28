@@ -1,4 +1,4 @@
 export const siteConfig = {
-  name: "Ecommerce",
+  name: "NasShop",
   description: "E-commerce storefront",
 } as const;
