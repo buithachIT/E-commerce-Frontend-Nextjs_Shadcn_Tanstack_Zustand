@@ -86,6 +86,12 @@ Both are read only on the server.
 | `BACKEND_API_URL` | Backend base URL, including `/v1/api` and without a trailing slash |
 | `BACKEND_API_KEY` | Value of the `x-api-key` header. For local development, use the default key in `docs/schema.sql` of the backend |
 
+## Deployment
+
+Every push to `main` runs lint, tests and a build in GitHub Actions, then deploys to the VPS with Docker Compose (`.github/workflows/deploy.yml`). The environment variables above are in a `.env` file on the VPS.
+
+The workflow needs these repository secrets: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_APP_PATH`, and optionally `VPS_PORT`.
+
 ## Backend
 
 The backend lives in the sibling folder `../ecommerce-backend-api` and runs at `http://localhost:3055` by default. While it is running, Swagger is available at [http://localhost:3055/api-docs](http://localhost:3055/api-docs).
