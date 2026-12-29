@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    container_name: ecommerce-web
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - npm_proxy
+
+networks:
+  # Shared with Nginx Proxy Manager and the ecommerce-api container
+  npm_proxy:
+    external: true
+    name: ${NPM_NETWORK:-nginxproxymanager_default}
